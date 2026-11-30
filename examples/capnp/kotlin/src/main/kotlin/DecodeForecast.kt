@@ -3,7 +3,7 @@
 //
 // Decode an Ourea forecast served with `?format=capnp` in Kotlin: one
 // standard (unpacked, `capnp::serialize` framing) message whose root is
-// `ForecastResponse` in https://docs.oureawx.com/schema/v1/ourea.capnp.
+// `ForecastResponse` in <https://docs.oureawx.com/schema/v1/ourea.capnp>.
 // Bindings come from capnpc-java (./gen.sh); the runtime is
 // org.capnproto:runtime.
 //

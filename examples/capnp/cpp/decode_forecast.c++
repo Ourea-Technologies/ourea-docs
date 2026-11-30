@@ -4,7 +4,8 @@
 // Decode an Ourea forecast served with `?format=capnp`, using the reference
 // C++ implementation (https://capnproto.org). The body is one standard
 // (unpacked, `capnp::serialize` framing) message whose root is
-// `ForecastResponse` in https://docs.oureawx.com/schema/v1/ourea.capnp:
+// `ForecastResponse` in <https://docs.oureawx.com/schema/v1/ourea.capnp>.
+// To run it:
 //
 //   curl -sS --compressed -o forecast.bin \
 //     'https://api.oureawx.com/api/v1/locations/or/mt-hood-meadows?format=capnp'
