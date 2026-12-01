@@ -20,7 +20,7 @@
       "repo": "https://github.com/Ourea-Technologies/ensemble-weather-go",
       "local": "../ensemble-weather-go",
       "ext": ".go",
-      "ref": "2d5b74fe169f"
+      "ref": "v0.1.0"
     },
     "dotnet": {
       "name": "ensemble-weather-dotnet",
@@ -48,7 +48,7 @@
       "repo": "https://github.com/Ourea-Technologies/ensemble-weather-swift",
       "local": "../ensemble-weather-swift",
       "ext": ".swift",
-      "ref": "6ac488dc8aa9"
+      "ref": "v0.1.0"
     },
     "dart": {
       "name": "ensemble-weather-dart",

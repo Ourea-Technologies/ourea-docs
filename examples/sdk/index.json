@@ -47,8 +47,8 @@
     }
   },
   "go": {
-    "ref": "2d5b74fe169f",
-    "commit": "2d5b74fe169f53adde00004cb71b710f39273d7f",
+    "ref": "v0.1.0",
+    "commit": "61d09294466329b549dc9e414a261dd7149626d8",
     "runtime": "Go 1.22+",
     "tasks": {
       "quickstart": "examples/sdk/go/quickstart/main.go",
@@ -115,8 +115,8 @@
     }
   },
   "swift": {
-    "ref": "6ac488dc8aa9",
-    "commit": "6ac488dc8aa9a14c73f828a98cedad5640735f7e",
+    "ref": "v0.1.0",
+    "commit": "c7c018e1d7868a794325f40e1ea4a85d15facef5",
     "runtime": "Swift 6.0 (iOS 15, macOS 12, tvOS 15, watchOS 8)",
     "tasks": {
       "quickstart": "examples/sdk/swift/Sources/Quickstart/main.swift",

@@ -22,7 +22,7 @@ func main() {
 	client := ew.NewClient() // reads OUREA_API_KEY
 
 	at := ew.Point{Lat: 45.3311, Lon: -121.6649, ElevationM: ew.Ptr(2050.0)}
-	f, err := client.ForecastAt(context.Background(), at, &ew.ForecastParams{MaxHours: 48})
+	f, err := client.GetPointForecast(context.Background(), at, &ew.ForecastParams{MaxHours: 48})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -30,7 +30,7 @@ func main() {
 	fmt.Printf("%s, %d members from %d models (run %s)\n",
 		f.Location.Name, f.ModelRun.TotalMembers, len(f.ModelRun.Models), f.ModelRun.InitializedAt.Format("2006-01-02 15Z"))
 	wind := f.Units.For(ew.WindSpeed).Symbol()
-	for _, hour := range f.Forecast.Timeseries {
+	for _, hour := range f.Series.Timeseries {
 		median, ok := hour.Ensemble.WindSpeed.Median()
 		if !ok {
 			continue
