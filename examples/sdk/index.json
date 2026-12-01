@@ -17,20 +17,33 @@
     }
   },
   "typescript": {
-    "ref": "v0.1.0",
-    "commit": "6a32bda92c08497c32ce43bbb1798ee7f536a1cc",
+    "ref": "1590f987500d",
+    "commit": "1590f987500dec04bc20fe01eed87e38d4327e64",
     "runtime": "Node.js >=18",
     "tasks": {
       "quickstart": "examples/sdk/typescript/quickstart.ts",
+      "forecast-by-location": "examples/sdk/typescript/forecast-by-location.ts",
       "point-forecast": "examples/sdk/typescript/point-forecast.ts",
       "search": "examples/sdk/typescript/search-and-catalog.ts",
+      "nearby": "examples/sdk/typescript/nearby.ts",
       "list-locations": "examples/sdk/typescript/search-and-catalog.ts",
+      "catalog-detail": "examples/sdk/typescript/catalog-detail.ts",
+      "elevations": "examples/sdk/typescript/elevations.ts",
+      "daily-only": "examples/sdk/typescript/daily-only.ts",
       "chance-of-snow": "examples/sdk/typescript/chance-of-snow.ts",
       "storm-total": "examples/sdk/typescript/storm-total.ts",
+      "plume": "examples/sdk/typescript/plume.ts",
+      "models": "examples/sdk/typescript/models.ts",
+      "nowcast": "examples/sdk/typescript/nowcast.ts",
       "current-and-alerts": "examples/sdk/typescript/current-and-alerts.ts",
+      "current-and-alerts-coordinates": "examples/sdk/typescript/current-and-alerts-coordinates.ts",
       "units": "examples/sdk/typescript/units.ts",
+      "horizon": "examples/sdk/typescript/horizon.ts",
       "errors": "examples/sdk/typescript/error-handling.ts",
-      "rate-limits": "examples/sdk/typescript/error-handling.ts"
+      "rate-limits": "examples/sdk/typescript/error-handling.ts",
+      "etag": "examples/sdk/typescript/etag.ts",
+      "api-key": "examples/sdk/typescript/api-key.ts",
+      "attribution": "examples/sdk/typescript/attribution.ts"
     }
   },
   "go": {

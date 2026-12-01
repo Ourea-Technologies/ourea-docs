@@ -25,7 +25,7 @@ const sectionsOf = (markdown: string) => {
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/^\*\*[^*\n]+\*\*$/gm, '')
     .replace(/^`[^`\n]+`$/gm, '')
-    .replace(/^(Coming|SDK examples coming|Readable in a terminal)[^\n]*$/gm, '');
+    .replace(/^(Coming|No SDK example for this task yet|SDKs: This route is outside|Cap'n Proto: This route serves JSON only|Readable in a terminal)[^\n]*$/gm, '');
   const parts = text.split(/^## /m);
   return parts.map((p, i) => {
     const [first, ...rest] = p.split('\n');

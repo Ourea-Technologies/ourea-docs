@@ -52,9 +52,9 @@ toolchains you don't have. The real API is never called by the checks.
   (Dart's `example/`) at the ref pinned in `examples/sdk-refs.json`, by
   `node scripts/sync-examples.mjs` (add `--remote` to clone from GitHub). To
   fix an SDK example, change it in the SDK repository, then bump the ref here
-  and re-run the sync. A task an SDK has no example for shows a "coming in
-  0.1" placeholder; an SDK with no ref pinned yet has no tab and is listed
-  as coming.
+  and re-run the sync. A task an SDK has no example for shows a "no example
+  for this task yet" placeholder that points to the curl tab and names no
+  version; an SDK with no ref pinned yet has no tab and is listed as coming.
 - `spec/openapi/v1/openapi.yaml` is the API server's public spec, read from
   the server repository (`node scripts/sync-spec.mjs --server <repo>`); the
   vectors in `spec/vectors/` come from

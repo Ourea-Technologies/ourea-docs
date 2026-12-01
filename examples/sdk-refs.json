@@ -13,7 +13,7 @@
       "repo": "https://github.com/Ourea-Technologies/ensemble-weather-typescript",
       "local": "../ensemble-weather-typescript",
       "ext": ".ts",
-      "ref": "v0.1.0"
+      "ref": "1590f987500d"
     },
     "go": {
       "name": "ensemble-weather-go",

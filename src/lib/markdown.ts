@@ -8,7 +8,7 @@
 import { CHANGELOG } from '../data/changelog.mjs';
 import { FAQ } from '../data/faq';
 import { mainSiteMarkdown } from '../data/main-site.mjs';
-import { CAPNP_DECODERS, HTTP_EXAMPLES, comingSdks, raw, sdkTabFor, tabsFor, type Task } from './examples';
+import { CAPNP_DECODERS, HTTP_EXAMPLES, comingSdks, raw, sdkTabFor, tabsFor, taskInfo, type Task } from './examples';
 import { SDKS } from './languages.mjs';
 import { annotatedResponse } from './responses.mjs';
 import { RESPONSE_NOTE } from './responses-text';
@@ -21,10 +21,16 @@ const fence = (code: string, lang: string, title?: string) => `${title ? `\`${ti
 
 const exampleMd = (task: Task) => {
   const tabs = tabsFor(task);
-  const pending = tabs.filter((t) => !t.code).map((t) => t.label);
+  const sdkSlugs = new Set<string>(SDKS.map((s) => s.slug));
+  const outOfScope = taskInfo(task).sdk.length === 0;
+  // A transport with no body for this route (Cap'n Proto on a JSON-only route) says so in its own words.
+  const noBody = tabs.filter((t) => !t.code && !sdkSlugs.has(t.slug)).map((t) => `${t.label}: ${t.placeholder ?? ''}`);
+  const pending = tabs.filter((t) => !t.code && sdkSlugs.has(t.slug)).map((t) => t.label);
   return [
     ...tabs.filter((t) => t.code).map((t) => `**${t.label}**\n\n${fence(t.code ?? '', t.hl)}${t.jq ? `\n\nReadable in a terminal, with jq:\n\n${fence(t.jq, 'bash')}` : ''}`),
-    ...(pending.length ? [`SDK examples coming in each SDK's 0.1 release: ${pending.join(', ')}. The SDKs send the same canonical URL as the curl example.`] : []),
+    ...noBody,
+    ...(pending.length && outOfScope ? [`SDKs: ${tabs.find((t) => sdkSlugs.has(t.slug))?.placeholder ?? ''}`] : []),
+    ...(pending.length && !outOfScope ? [`No SDK example for this task yet: ${pending.join(', ')}. The curl example shows the exact request, and each SDK sends the same canonical URL.`] : []),
     ...(comingSdks().length ? [`Coming: ${comingSdks().map((s) => `${s.label} ([${s.repoName}](${s.repo}))`).join(', ')}.`] : []),
   ].join('\n\n');
 };

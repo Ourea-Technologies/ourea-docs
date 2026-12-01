@@ -39,6 +39,13 @@ export const raw = (path: string): string => {
 
 export { forReader };
 
+/**
+ * The tab of a pinned SDK with no program for a task. It names no version: it
+ * must stay true whether or not that SDK has released.
+ */
+export const noSdkExample = (label: string, repoName: string) =>
+  `No ${label} example for this task yet. The curl tab shows the exact request, and ${repoName} sends the same canonical URL.`;
+
 const sdkTab = (task: Task, sdk: (typeof SDKS)[number]): TabCode => {
   const entry = (sdkIndex as Record<string, { ref: string | null; commit?: string; tasks: Record<string, string> }>)[sdk.refKey];
   const base = { slug: sdk.slug, label: sdk.label, hl: sdk.hl, repo: sdk.repo };
@@ -47,7 +54,7 @@ const sdkTab = (task: Task, sdk: (typeof SDKS)[number]): TabCode => {
     return { ...base, placeholder: 'This route is outside the SDKs\' scope. The curl tab shows the request; send it with any HTTP client.' };
   }
   if (!path) {
-    return { ...base, placeholder: `Coming in ${sdk.repoName} 0.1. Until then, the curl tab shows the exact request; the SDK sends the same canonical URL.` };
+    return { ...base, placeholder: noSdkExample(sdk.label, sdk.repoName) };
   }
   const examplesDir = (refs.sdks as Record<string, { examples?: string }>)[sdk.refKey]?.examples ?? 'examples';
   const inRepo = path.replace(/^examples\/sdk\/[^/]+\//, `${examplesDir}/`);
