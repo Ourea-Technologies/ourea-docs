@@ -41,7 +41,7 @@ const SKIP = {
   'prob/temperature-fahrenheit-on-metric': 'converts a °F threshold to a metric request (the builder takes request units)',
   'prob/threshold-converted-to-request-units': 'converts an inch threshold to a metric request (the builder takes request units)',
   'prob/invalid-aggregation': 'a refusal, tested below',
-  'request/point-forecast': 'coordinates (Pro): the builder builds named-location URLs',
+  'request/point-forecast': 'coordinates: the builder builds named-location URLs',
   'request/path-segments-encoded': 'tested below by locationPath',
 };
 

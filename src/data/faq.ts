@@ -13,12 +13,12 @@ export interface Faq {
 export const FAQ: Faq[] = [
   {
     q: 'Is the Ourea weather API free?',
-    a: 'Yes, at the Free tier. Requests without credentials, and requests with a Free API key, are served at the Free tier: forecasts for named locations to a 10-day (240 h) horizon from the latest model run, current conditions and active alerts for named locations, and location search and the catalog. Forecasts at arbitrary coordinates, per-model breakdowns, pinned historical runs and the full 15-day (360 h) horizon need Pro.',
+    a: 'Yes, at the Free tier. Requests without credentials, and requests with a Free API key, are served at the Free tier: forecasts for named locations to a 10-day (240 h) horizon from the latest model run, current conditions and active alerts for named locations, and location search and the catalog. A Free API key also gets 1,000 forecasts by coordinates a month (`GET /api/v1/forecast`), then `429 MONTHLY_QUOTA_EXCEEDED` until the next UTC month. Current conditions and alerts by coordinates, per-model breakdowns, pinned historical runs and the full 15-day (360 h) horizon need Pro.',
     link: { href: '/weather-api/free/', text: 'What the free tier includes' },
   },
   {
     q: 'Do I need an API key or a signup?',
-    a: 'No, not for named locations. Forecast, current-conditions and alert routes for a named location answer without credentials, and the search and catalog routes need none. Send an `X-API-Key` only when you want your own Free or Pro budget, or a Pro feature such as forecasts by coordinates.',
+    a: 'No, not for named locations. Forecast, current-conditions and alert routes for a named location answer without credentials, and the search and catalog routes need none. Send an `X-API-Key` when you want your own Free or Pro budget, or forecasts by coordinates: a free key gets 1,000 a month, a Pro key is unmetered.',
     link: { href: '/weather-api/no-api-key/', text: 'Make a call with no key' },
   },
   {

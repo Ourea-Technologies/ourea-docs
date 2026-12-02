@@ -11,8 +11,8 @@
 //
 // Mock mode runs each script twice, without a key and with the mock Pro key,
 // and both must exit 0; a script's `# expect-output: <regex>` line must match
-// its output on the keyed run. Live mode runs anonymously only: Pro examples
-// print that they need a key and exit 0.
+// its output on the keyed run. Live mode runs anonymously only: examples that
+// need a key (Pro, or a free key's monthly allowance) print so and exit 0.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -76,7 +76,7 @@ for (const [family, dir] of families) {
         });
       });
       rmSync(cwd, { recursive: true, force: true });
-      const skipped = /needs a Pro API key/.test(r.out);
+      const skipped = /needs an? (Pro )?API key/.test(r.out);
       const expectFails = Boolean(expect) && !skipped && !expect.test(r.out);
       const name = `${family}/${file} (${label})`;
       if (r.status !== 0 || expectFails) {

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 # Copyright (c) 2026 Ourea Technologies
 #
-# Forecast at coordinates (Pro), as Cap'n Proto.
+# Forecast at coordinates (free API key, 1,000 a month), as Cap'n Proto.
 # format=capnp returns the same values as one Cap'n Proto message; capnp decode prints it with the published schema.
 # Docs: https://docs.oureawx.com/capnp/
 # Runs against https://api.oureawx.com, or OUREA_BASE_URL when set (CI points
@@ -11,7 +11,7 @@ set -euo pipefail
 API="${OUREA_BASE_URL:-https://api.oureawx.com}"
 # docs:hide-start
 if [ -z "${OUREA_API_KEY:-}" ]; then
-  echo "This example needs a Pro API key in OUREA_API_KEY; skipping."
+  echo "This example needs an API key in OUREA_API_KEY (a free key gets 1,000 coordinate forecasts a month); skipping."
   exit 0
 fi
 # docs:hide-end
@@ -19,6 +19,7 @@ fi
 SCHEMA="${OUREA_CAPNP_SCHEMA:-ourea.capnp}"
 # docs:hide-end
 
-# Pro only: an anonymous or Free caller gets 403 PRO_REQUIRED.
+# A Free API key gets 1,000 a month, then 429 MONTHLY_QUOTA_EXCEEDED; a Pro key is unmetered.
+# Without a key: 403 PRO_REQUIRED.
 curl -sS --fail-with-body --compressed -H "X-API-Key: $OUREA_API_KEY" "$API/api/v1/forecast?elevation_m=1661&format=capnp&lat=45.3311&lon=-121.6649&max_hours=48" \
   | capnp decode "$SCHEMA" ForecastResponse

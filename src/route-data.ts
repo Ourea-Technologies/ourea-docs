@@ -84,7 +84,7 @@ export const onRequest = defineRouteMiddleware((context) => {
           price: '0',
           priceCurrency: 'USD',
           description:
-            'Anonymous requests and Free keys are served at the Free tier: named-location forecasts to a 10-day (240 h) horizon from the latest run, current conditions and alerts for named locations, search and the catalog. Forecasts at arbitrary coordinates, per-model data, pinned runs and the 15-day horizon need Pro.',
+            'Anonymous requests and Free keys are served at the Free tier: named-location forecasts to a 10-day (240 h) horizon from the latest run, current conditions and alerts for named locations, search and the catalog. A Free API key also gets 1,000 forecasts at coordinates a month. Current conditions and alerts at coordinates, per-model data, pinned runs and the 15-day horizon need Pro.',
         },
       });
       break;

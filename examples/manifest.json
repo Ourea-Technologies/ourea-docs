@@ -25,9 +25,10 @@
       ]
     },
     "point-forecast": {
-      "title": "Forecast at coordinates (Pro).",
+      "title": "Forecast at coordinates (free API key, 1,000 a month).",
       "page": "/features/places/",
-      "pro": true,
+      "pro": false,
+      "key": "free",
       "curl": "examples/curl/point-forecast.sh",
       "capnp": "examples/capnp/cli/point-forecast.sh",
       "sdk": [

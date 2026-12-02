@@ -11,7 +11,8 @@ import { Aside } from '@astrojs/starlight/components';
 import Example from '../../../components/Example.astro';
 
 There are four ways to say where. Named locations work without a key;
-forecasts at arbitrary coordinates need Pro.
+forecasts at arbitrary coordinates need an API key: a free key gets 1,000 a
+month, a Pro key is unmetered.
 
 ## A named location: state and slug
 
@@ -39,7 +40,7 @@ window, get `404 OUTSIDE_COVERAGE`.
 
 <Chart kind="coverage" />
 
-## Coordinates (Pro)
+## Coordinates (free API key, 1,000 a month)
 
 `GET /api/v1/forecast?lat=…&lon=…` returns the same response as a named
 location, plus a `point` block saying where it was computed.
@@ -60,7 +61,12 @@ location, plus a `point` block saying where it was computed.
   never guessed. See [Elevation](/concepts/elevation/).
 - **Coverage.** The point must be inside the forecast coverage window and
   over land in a US state; otherwise `404 OUTSIDE_COVERAGE`.
-- **Tier.** Free and anonymous callers get `403 PRO_REQUIRED`, checked
+- **Tier.** A Free API key gets 1,000 coordinate forecasts per UTC calendar
+  month, shared by the account's keys (a key on a Plus or Founder account is
+  served as Free); past that, `429 MONTHLY_QUOTA_EXCEEDED` until the next
+  UTC month. The `RateLimit-Monthly-*` headers say where you stand: see
+  [the monthly coordinate allowance](/features/rate-limits/#monthly-coordinate-allowance).
+  Pro keys are unmetered. Anonymous callers get `403 PRO_REQUIRED`, checked
   before any validation.
 
 ## Search

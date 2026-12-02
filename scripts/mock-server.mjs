@@ -213,7 +213,10 @@ export const handle = (req) => {
       return error(401, 'INVALID_API_KEY', 'The X-API-Key is not a valid, active API key. Check it, or send no key for anonymous Free access.');
     }
   }
-  if (!op.anonymousOk && tier !== 'pro') {
+  // A Free key may call the forecast by coordinates (1,000 a month on the
+  // server; the mock does not meter it).
+  const freeKeyOk = tier === 'free' && op.id === 'getPointForecast';
+  if (!op.anonymousOk && tier !== 'pro' && !freeKeyOk) {
     return error(403, 'PRO_REQUIRED', 'This route requires a Pro subscription; authenticate with a Pro API key or session');
   }
   if ((q.get('models') === 'true' || q.has('run')) && tier !== 'pro') {

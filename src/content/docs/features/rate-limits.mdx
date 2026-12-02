@@ -49,6 +49,27 @@ the limit (bucket, daily quota, catalog rows or scrape throttle) and
 `Retry-After` in seconds. Wait that long, then retry. A refusal is never
 edge-cached.
 
+## Monthly coordinate allowance
+
+A Free API key may make **1,000 forecasts by coordinates**
+(`GET /api/v1/forecast?lat=&lon=`) per UTC calendar month, shared by the
+account's keys. A key on a Plus or Founder account is served as Free, so it
+gets the same 1,000; Pro keys are unmetered. Only served calls count. Named
+places need no key and no allowance, and current conditions and alerts by
+coordinates are Pro. Anonymous callers get `403 PRO_REQUIRED`.
+
+| Header | Meaning |
+|---|---|
+| `RateLimit-Monthly-Limit` | The month's allowance (1,000) |
+| `RateLimit-Monthly-Remaining` | Coordinate forecasts left this month (0 on the 429) |
+| `RateLimit-Monthly-Reset` | Seconds until the next month's 00:00 UTC, when the allowance is whole again |
+
+Past the allowance the answer is `429` with `error: MONTHLY_QUOTA_EXCEEDED`,
+`Retry-After` in seconds to the next month's 00:00 UTC, and a `quota` block
+(`meter`, `limit`, `remaining`, `resets_at`). It is not counted against the
+month and never edge-cached. Retrying before the reset gets the same answer:
+switch to a [named location](/features/places/) or a Pro key instead.
+
 ## Staying inside the limits
 
 - Let the edge cache answer: anonymous requests to canonical URLs share cache

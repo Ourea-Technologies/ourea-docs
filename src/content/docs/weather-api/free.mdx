@@ -24,11 +24,16 @@ probabilities, window totals and the plume view of the ensemble members, plus
 **current conditions and NWS alerts** for those locations, **search**,
 **nearby** and the **catalog**.
 
-What Free does **not** include, plainly: forecasts, current conditions and
-alerts **at arbitrary coordinates** (`/api/v1/forecast?lat&lon` is Pro), the
-**15-day** horizon, **per-model** breakdowns, **pinned historical runs**,
-and wind and snow-ratio values in the member plumes. A Free caller asking for
-one of those gets `403 PRO_REQUIRED`, never a silently different answer.
+A **Free API key** adds **1,000 forecasts by coordinates a month**
+(`GET /api/v1/forecast?lat&lon`), then `429 MONTHLY_QUOTA_EXCEEDED` until the
+next UTC month; without a key that route is `403 PRO_REQUIRED`. See
+[the monthly coordinate allowance](/features/rate-limits/#monthly-coordinate-allowance).
+
+What Free does **not** include, plainly: current conditions and alerts **at
+arbitrary coordinates**, unmetered coordinate forecasts, the **15-day**
+horizon, **per-model** breakdowns, **pinned historical runs**, and wind and
+snow-ratio values in the member plumes. A Free caller asking for one of those
+gets `403 PRO_REQUIRED`, never a silently different answer.
 
 <TierTable />
 
@@ -41,13 +46,13 @@ Anonymous budgets are per client address; a Free key's are per account. See
 
 ## Is a free key worth getting?
 
-The Free tier is the same with or without a key. A key gives you your own
-budget instead of your network address's, and it is the step before Pro.
-Self-serve keys open at launch; see [Get an API key](/getting-started/#get-an-api-key).
+Yes. A key gives you your own budget instead of your network address's, and
+1,000 forecasts by coordinates a month. Create one on your account page; see
+[Get an API key](/getting-started/#get-an-api-key).
 
 ## When you need Pro
 
-Coordinates (any point, with elevation), 15 days, per-model data, historical
+Unmetered coordinates, current conditions and alerts at any point, 15 days, per-model data, historical
 runs, full member plumes and a larger budget: see
 [oureawx.com/pricing](https://oureawx.com/pricing).
 

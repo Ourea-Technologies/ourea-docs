@@ -20,6 +20,11 @@ const info = taskInfo(task);
 
 <div class="ourea-example" data-task={task}>
   {info.pro && <p class="ourea-example__pro">Needs a Pro API key (<a href="/features/auth-and-tiers/">tiers</a>).</p>}
+  {(info as { key?: string }).key === 'free' && (
+    <p class="ourea-example__pro">
+      Needs an API key: a free key gets 1,000 a month (<a href="/features/rate-limits/#monthly-coordinate-allowance">allowance</a>).
+    </p>
+  )}
   <Tabs syncKey="lang">
     {
       tabs.map((t) => (

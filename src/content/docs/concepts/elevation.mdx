@@ -18,7 +18,7 @@ both. Every Ourea forecast is computed **at a stated elevation**.
   points; ask for their forecasts with `elevations=all` or by name, and each
   comes back as a full forecast in `elevation_forecasts[]`. See
   [Location info](/features/location-info/#elevation-bands).
-- **A coordinate forecast** (Pro) uses `elevation_m` when you send it (it
+- **A coordinate forecast** (free API key, 1,000 a month) uses `elevation_m` when you send it (it
   always wins), else the USGS 3DEP 1/3 arc-second (about 10 m) DEM elevation of
   the quantized point. `point.elevation_source` says which. Where the DEM has
   no value, the request is `400 ELEVATION_REQUIRED`: the server never guesses.

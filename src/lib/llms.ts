@@ -32,7 +32,7 @@ export const llmsTxt = async (): Promise<string> => {
   const out = [
     '# Ourea weather API',
     '',
-    '> Ourea is a probabilistic weather API for the contiguous United States: forecasts blended from up to five ensembles (ECMWF AIFS-ENS and IFS-ENS, NOAA AIGEFS, GEFS and RRFS), served as quantiles, server-computed probabilities (`prob=`) and window totals (`totals=`). Named-location forecasts need no API key (Free tier, 240 h); coordinates, 360 h, per-model data and pinned runs need Pro.',
+    '> Ourea is a probabilistic weather API for the contiguous United States: forecasts blended from up to five ensembles (ECMWF AIFS-ENS and IFS-ENS, NOAA AIGEFS, GEFS and RRFS), served as quantiles, server-computed probabilities (`prob=`) and window totals (`totals=`). Named-location forecasts need no API key (Free tier, 240 h). A Free API key gets 1,000 forecasts by coordinates a month (`GET /api/v1/forecast`), then `429 MONTHLY_QUOTA_EXCEEDED` until the next UTC month; 360 h, per-model data, pinned runs, and current conditions and alerts at coordinates need Pro.',
     '',
     `Base URL: https://api.oureawx.com. Send canonical URLs (parameters in alphabetical order, none at its default, literal \`:\` and \`,\` in \`prob\` and \`totals\`). Never add quantiles across hours; ask the server for window totals. Official SDKs: ${SDKS.map((s) => `${s.repoName} (${s.label})`).join(', ')}, at https://github.com/Ourea-Technologies.`,
     '',

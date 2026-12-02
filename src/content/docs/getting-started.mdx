@@ -36,9 +36,9 @@ member.
    [per-language notes](#per-language-notes) below cover install, runtime,
    errors, retries and caching.
 
-3. **Get a key when you need one**: for your own rate budget, or for Pro
-   features such as [forecasts at coordinates](/features/places/). See
-   [Get an API key](#get-an-api-key).
+3. **Get a key when you need one**: for your own rate budget, or for
+   [forecasts at coordinates](/features/places/#coordinates-free-api-key-1000-a-month):
+   a free key gets 1,000 a month. See [Get an API key](#get-an-api-key).
 
 </Steps>
 
@@ -55,6 +55,17 @@ anonymous request counts against your client address, a keyed one against
 your account.
 
 <TierTable />
+
+**Forecasts at coordinates on a free key.** A Free API key gets 1,000
+forecasts by coordinates (`GET /api/v1/forecast?lat=&lon=`) per UTC calendar
+month, shared by the account's keys; a key on a Plus or Founder account is
+served as Free and gets the same 1,000. Each response carries
+`RateLimit-Monthly-Limit`, `RateLimit-Monthly-Remaining` and
+`RateLimit-Monthly-Reset`. Past the allowance the answer is
+`429 MONTHLY_QUOTA_EXCEEDED` until the next UTC month, with `Retry-After` and
+`quota.resets_at` saying when. Pro keys are unmetered. Named places need no
+key, and current conditions and alerts by coordinates are Pro. See
+[the monthly coordinate allowance](/features/rate-limits/#monthly-coordinate-allowance).
 
 "Latest run only" is literal: the Free tier serves the newest blend, and a
 pinned historical `run=` needs Pro. `max_hours` and `max_days` above the
@@ -86,19 +97,14 @@ with its licence and required notices:
 
 ## Upgrade to Pro
 
-Pro adds forecasts, current conditions and alerts at any coordinate in the
-coverage area, the full 15-day (360 h) horizon, per-model breakdowns
+Pro adds unmetered forecasts and current conditions and alerts at any
+coordinate in the coverage area, the full 15-day (360 h) horizon, per-model breakdowns
 (`models=true`), every member variable in plumes, pinned historical runs and
 a larger rate budget. Compare plans and upgrade at
 [oureawx.com/pricing](https://oureawx.com/pricing); your subscription is
 managed from your account.
 
 ## Get an API key
-
-<Aside type="note" title="Self-serve keys arrive at launch">
-Creating your own API key from your account opens at launch. Until then,
-every anonymous request on this site works with no key at all.
-</Aside>
 
 <Steps>
 
