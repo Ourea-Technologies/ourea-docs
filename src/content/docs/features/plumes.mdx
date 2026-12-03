@@ -10,6 +10,11 @@ import Chart from '../../../components/Chart.astro';
 import { Aside } from '@astrojs/starlight/components';
 import Example from '../../../components/Example.astro';
 
+Ourea's plumes carry 164 ensemble members from 5 ensembles, for any point in
+the lower 48 at its own elevation: ECMWF AIFS ENS 51, ECMWF IFS ENS 50, NOAA
+GEFS 31, NOAA AIGEFS 31 and NOAA RRFS 1. New to plumes?
+[How to read a plume](https://oureawx.com/learn/snow-plumes).
+
 `members=true` adds each member's values to every hour of the series. One
 request carries every model's members for every hour:
 
@@ -31,6 +36,10 @@ request carries every model's members for every hour:
   `elevation_forecasts[]` entry at its own elevation.
 - A `null` member value means that member published nothing at that hour;
   a measured `0.0` is a dry member. They are different claims.
+- RRFS is served with six member series. Its members `m001` to `m005` are for
+  reference only: they are in no mean, likely range or total, and
+  are not counted. `model_run.total_members` and `/api/v1/composition` count
+  RRFS as 1, so the total is 164.
 
 <Chart kind="plume" caption="A plume from members=true: each line is one member's served cumulative_snowfall, coloured by model. The 6-hourly models' members have values every sixth hour; RRFS has one member, hourly to 84 h. Straight lines join the served hours." />
 
